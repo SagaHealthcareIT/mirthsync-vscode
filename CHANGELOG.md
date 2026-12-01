@@ -5,6 +5,19 @@ All notable changes to the MirthSync VS Code extension are documented in this fi
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versions with an odd minor number (e.g. `0.1.x`) are published to the Marketplace as pre-releases; even minor versions are stable.
 
+## [0.6.7] - 2026-12-01
+
+Stable patch release for mirthsync 3.10.0. Update the extension when you update mirthsync; it also works with older mirthsync versions.
+
+### Changed
+
+- **mirthsync 3.10.0 is the expected version** (was 3.9.0), and Local Mirth's tools image now installs it. A host mirthsync older than 3.10.0 gets the **Update via npm** prompt; it keeps working. Existing Local Mirth workspaces move to 3.10.0 the next time Local Mirth starts. mirthsync 3.10.0 also keeps emoji intact on push, no longer fails a pull on a script that holds a control character, masks credentials in verbose output and shortens error messages.
+- **After moving to mirthsync 3.10.0, pull once with Force Sync on.** mirthsync 3.10.0 writes the JavaScript of a Database Reader or Database Writer to its own `.js` file. A pull without Force Sync writes these files but keeps the existing channel XML, which still holds the script, so a push ignores edits to the new files until one pull with Force Sync has run.
+
+### Fixed
+
+- **A rejected login is recognized with mirthsync 3.10.0.** mirthsync 3.10.0 reports a wrong password or an expired session with a shorter message, which the extension did not recognize: it showed a general failure, did not offer to re-enter credentials and kept a session the server no longer accepted.
+
 ## [0.6.6] - 2026-11-06
 
 Stable patch release for mirthsync 3.9.0, which gives some files new names. Update the extension when you update mirthsync; it also works with older mirthsync versions.
